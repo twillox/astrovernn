@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrovern - Connecting Students to Internships</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" xintegrity="sha512-iecdLmaskl7CVkj2J35x0dJtQ7eC+H6I0/8H5M/f9+8e4F8C+zQ8y2nQ25lXQp4Dq6E9m5S9c8y4z2x9+pA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #f1f5f9;
+            overflow-x: hidden; /* Prevent horizontal scroll on animations */
+        }
+        
+        /* General page fade-in on load */
+        @keyframes page-fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        body {
+            opacity: 0;
+            animation: page-fade-in 1.2s ease-out forwards;
+        }
+
+        /* Hero Section title animation */
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-hero-load {
+            animation: fadeInZoom 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Letter drop-in animation for hero title */
+        .hero-title .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: letter-drop-in 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+        @keyframes letter-drop-in {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Fade-in animation for other sections */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card animation within sections */
+        .animated-card {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Icon bounce animation */
+        @keyframes bounce-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .animated-card.is-visible .fas {
+            animation: bounce-in 0.8s ease-out forwards;
+        }
+
+        /* Header title fade-in animation on page load */
+        .header-title-animate {
+            animation: header-fade-in 1s ease-out forwards;
+            text-shadow: 0 0 12px rgba(79, 70, 229, 0.7); 
+        }
+        @keyframes header-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        /* Success checkmark animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .success-checkmark-pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Hero background gradient */
+        .hero-section-bg {
+            background: radial-gradient(circle at center, rgba(13, 13, 13, 0.9) 0%, rgba(13, 13, 13, 1) 70%), url('https://placehold.co/1920x1080/0d0d0d/0d0d0d');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Text gradient for hero title - Adjusted for better visibility */
+        /* This class is now primarily for the letter-drop-in animation, not the gradient fill */
+        .hero-title-gradient {
+            /* Removed background-clip and text-fill-color to allow solid text color */
+            /* Removed background properties as they are no longer needed for text fill */
+            /* Removed animation as it was causing issues with solid color */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(100, 100, 255, 0.7); /* Stronger text shadow for visibility */
+        }
+
+        /* Button hover effect */
+        .btn-hover-effect {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.5), 0 4px 6px -2px rgba(79, 70, 229, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white leading-relaxed">
+
+    <!-- Header -->
+    <header class="bg-gray-950 sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="#" class="text-2xl sm:text-3xl font-bold text-indigo-300 font-extrabold tracking-tight header-title-animate">Astrovern</a>
+                <p class="text-xs text-gray-400 mt-1 header-title-animate" style="animation-delay: 0.2s;">Made in India 🇮🇳</p>
+            </div>
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <a href="#cta" class="bg-indigo-600 text-white text-sm sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-semibold shadow-md hover:bg-indigo-500 transition-colors duration-300 btn-hover-effect">Get Internship</a>
+                <a href="https://forms.gle/Ghqp7jYBSav4QqqN6" class="bg-indigo-600 text-white text-sm sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 rounded-full font-semibold shadow-md hover:bg-indigo-500 transition-colors duration-300 btn-hover-effect">Offer Internship</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center text-center px-6 hero-section-bg">
+            <div class="animate-hero-load">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4 hero-title">Astrovern</h1>
+                <p class="text-base sm:text-lg md:text-2xl text-gray-300 max-w-2xl mx-auto">Connecting Students to Real-World Internships</p>
+                <p class="text-base sm:text-lg text-indigo-300 font-bold mt-2 max-w-2xl mx-auto">Even a 10th pass out with skills can land high-payout internships here!</p>
+            </div>
+        </section>
+
+        <!-- Why Astrovern Section -->
+        <section id="why-astrovern" class="py-16 sm:py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">Why Astrovern?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Exclusive Opportunities</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Access to a curated list of internships from top companies you won't find anywhere else.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Career Growth</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Start building your professional network and gain valuable experience for your future career.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-book-open"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Skill Development</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Apply your classroom knowledge to real-world projects and learn from industry leaders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-16 sm:py-20 bg-gray-900 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-12">How It Works</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-user-plus"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Step 1: Register</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Create a free profile and tell us about your skills and interests.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-file-alt"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Step 2: Apply</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Browse and apply to internships that match your career goals.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <div class="text-3xl sm:text-4xl text-indigo-500 mb-4"><i class="fas fa-trophy"></i></div>
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2">Step 3: Get Selected</h3>
+                        <p class="text-sm sm:text-base text-gray-400">Land your dream internship and start your journey to a successful career.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Us Section -->
+        <section id="about-us" class="py-16 sm:py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-4">About Astrovern</h2>
+                    <p class="text-base sm:text-lg text-gray-400">Astrovern was founded with a simple mission: to bridge the gap between talented students and the companies that need them most. We believe that every student deserves the chance to gain professional experience and that a great internship can be the launchpad for an incredible career. Our platform is designed to make the process of finding and applying for internships as seamless and rewarding as possible.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="cta" class="py-16 sm:py-20 bg-indigo-600 text-white text-center fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-2">Start your journey today!</h2>
+                <p class="text-base sm:text-lg text-gray-200 mb-6 max-w-2xl mx-auto">We are currently onboarding companies to provide you with the best internships. Leave your email, and we'll notify you as soon as we're ready!</p>
+                <div class="max-w-md mx-auto">
+                    <form id="email-form" class="flex flex-col gap-4">
+                        <input type="text" id="name-input" name="name" placeholder="Enter your full name" class="w-full px-6 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-md" required>
+                        <input type="email" id="email-input" name="email" placeholder="Enter your email address" class="w-full px-6 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-md" required>
+                        <select id="internship-type-select" name="internship_type" class="w-full px-6 py-3 rounded-full text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-md" required>
+                            <option value="" disabled selected>Looking for...</option>
+                            <option value="software-development">Software Development</option>
+                            <option value="data-science">Data Science</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="design">Design</option>
+                            <option value="finance">Finance</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <button type="submit" id="submit-button" class="bg-gray-900 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-800 transition-colors duration-300 btn-hover-effect">Submit</button>
+                    </form>
+                    <div id="form-message" class="mt-4 font-semibold text-white"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-16 sm:py-20 bg-gray-900 fade-in-section hidden">
+            <div class="container mx-auto px-6">
+                <h2 id="pricing-intro-heading" class="text-3xl sm:text-4xl font-bold text-center mb-4">Our Pricing</h2>
+                <p id="pricing-intro-text" class="text-base sm:text-lg text-gray-300 text-center mb-10 sm:mb-12">Unlock advanced features and priority access by selecting a plan below.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto items-center">
+                    <!-- Basic Plan Card -->
+                    <div class="bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center animated-card">
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Basic</h3>
+                        <p class="text-gray-400 mb-4 sm:mb-6">Explore your options for free.</p>
+                        <p class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Free</p>
+                        <ul class="text-left text-gray-400 mb-6 sm:mb-8 space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i>Browse internships
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i>Apply to available positions
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-times text-red-400 mr-3"></i>Premium badge on profile
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-times text-red-400 mr-3"></i>Early access to new opportunities
+                            </li>
+                        </ul>
+                        <button class="w-full bg-gray-600 text-white px-6 py-3 rounded-full font-semibold shadow-md hover:bg-gray-700 transition-colors duration-300 btn-hover-effect">Choose Basic</button>
+                    </div>
+
+                    <!-- Premium Plan Card -->
+                    <div id="premium-card" class="relative bg-gray-800 p-6 sm:p-8 rounded-lg shadow-xl text-center border-2 border-indigo-500 animated-card">
+                        <span class="absolute top-0 right-0 -mt-4 -mr-4 px-3 py-1 bg-indigo-600 text-white rounded-full font-bold text-sm shadow-md">Popular</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Premium</h3>
+                        <p class="text-gray-400 mb-4 sm:mb-6">Get companies at your doorstep.</p>
+                        <p class="text-4xl sm:text-5xl font-extrabold text-white mb-4">₹89<span class="text-base sm:text-lg font-normal">/year</span></p>
+                        <ul class="text-left text-gray-400 mb-6 sm:mb-8 space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i>All Basic features
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i><span class="font-bold">Premium badge on profile</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i>Get <span class="font-bold">companies at your doorstep</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-400 mr-3"></i><span class="font-bold">Early access</span> to new opportunities
+                            </li>
+                        </ul>
+                        <button id="razorpay-button" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-full font-semibold shadow-md hover:bg-indigo-500 transition-colors duration-300 btn-hover-effect">Go Premium</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Professional Footer Section -->
+    <footer class="bg-gray-950 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-3xl font-bold text-indigo-500 tracking-tight mb-2">Astrovern</h3>
+                    <p class="text-gray-400 text-sm max-w-sm">Connecting students with life-changing internships to launch their careers and build the future workforce.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-indigo-500 transition-colors duration-300"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-500 transition-colors duration-300"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-500 transition-colors duration-300"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-500 transition-colors duration-300"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+                <!-- Navigation Columns -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">About Us</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Careers</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">FAQs</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Help Center</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Partnerships</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-indigo-500 transition-colors duration-300">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-gray-800 my-8">
+            <div class="text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Astrovern. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Success Message Modal (Initially Hidden) -->
+    <div id="success-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black bg-opacity-75 p-4">
+        <div class="bg-gray-900 rounded-lg p-8 text-center max-w-sm w-full shadow-2xl scale-95 opacity-0 transition-all duration-300 ease-in-out">
+            <div class="text-green-500 text-7xl mb-4 success-checkmark-pulse">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Congratulations!</h3>
+            <p class="text-gray-300 mb-6">You've successfully gained a **Premium Badge** and early access.</p>
+            <p class="text-gray-400 text-sm">We are currently onboarding companies and will contact you with opportunities soon!</p>
+            <button id="close-modal-button" class="mt-8 bg-indigo-600 text-white px-6 py-3 rounded-full font-semibold shadow-md hover:bg-indigo-500 transition-colors duration-300">OK</button>
+        </div>
+    </div>
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        // Intersection Observer for scroll-based animations
+        document.addEventListener("DOMContentLoaded", function() {
+            // Split the hero title into individual characters for the animation
+            const heroTitle = document.querySelector('.hero-title');
+            if (heroTitle) {
+                heroTitle.innerHTML = heroTitle.textContent.split('').map((char, index) => {
+                    return `<span class="char" style="animation-delay: ${index * 50}ms;">${char === ' ' ? '&nbsp;' : char}</span>`;
+                }).join('');
+            }
+            
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Staggered animation for cards
+                        const cards = entry.target.querySelectorAll('.animated-card');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.add('is-visible');
+                            }, index * 200); // 200ms delay between each card
+                        });
+                        
+                        observer.unobserve(entry.target); // Stop observing once it's visible
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the section is visible
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        
+        // Form submission logic
+        const form = document.getElementById('email-form');
+        const formMessage = document.getElementById('form-message');
+        const pricingSection = document.getElementById('pricing');
+        const pricingIntroHeading = document.getElementById('pricing-intro-heading');
+        const pricingIntroText = document.getElementById('pricing-intro-text');
+
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbySad0d5G4JCVA4GATnIRwO4U8cmeB-Jclhr9FxjlIEtakbWWvQtzX0HEbX8R7j_kZr/exec'; // Your Google Apps Script URL
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            formMessage.textContent = 'Submitting...';
+            formMessage.classList.remove('text-green-400', 'text-red-400');
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    formMessage.textContent = 'Thank you! Now, let\'s find the perfect plan for you.';
+                    formMessage.classList.add('text-green-400');
+                    
+                    // Hide the form elements
+                    form.style.display = 'none';
+                    
+                    // Update pricing section intro and show it
+                    if (pricingSection) {
+                        pricingIntroHeading.textContent = 'Choose Your Path to Success!';
+                        pricingIntroText.textContent = 'Unlock advanced features and priority access by selecting a plan below.';
+                        pricingSection.classList.remove('hidden');
+                        pricingSection.classList.add('is-visible'); // Trigger fade-in
+                        pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+
+                } else {
+                    formMessage.textContent = 'Oops! Something went wrong.';
+                    formMessage.classList.add('text-red-400');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                formMessage.textContent = 'An error occurred. Please try again.';
+                formMessage.classList.add('text-red-400');
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        // Razorpay payment integration and success modal logic
+        const razorpayButton = document.getElementById('razorpay-button');
+        const successModal = document.getElementById('success-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const premiumCard = document.getElementById('premium-card'); // Get premium card reference
+
+        function showSuccessModal() {
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            const modalContent = successModal.querySelector('div');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+            
+            // Auto-hide modal and redirect after 3 seconds
+            setTimeout(() => {
+                hideSuccessModal();
+                window.location.href = '#'; // Redirect to home/top of the page
+            }, 3000); // 3 seconds
+        }
+
+        function hideSuccessModal() {
+            const modalContent = successModal.querySelector('div');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                successModal.classList.remove('flex');
+                successModal.classList.add('hidden');
+            }, 300);
+        }
+        
+        closeModalButton.addEventListener('click', hideSuccessModal);
+
+        if (razorpayButton) {
+            razorpayButton.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const options = {
+                    "key": "rzp_live_3kGs6Q8UMReFbJ", 
+                    "amount": 8900,
+                    "currency": "INR",
+                    "name": "Astrovern",
+                    "description": "Premium Plan",
+                    "handler": function (response){
+                        console.log("Payment successful! Payment ID: " + response.razorpay_payment_id);
+                        showSuccessModal();
+
+                        // Update Premium Card content after successful payment
+                        if (premiumCard) {
+                            premiumCard.querySelector('h3').textContent = 'Premium User';
+                            premiumCard.querySelector('p.text-gray-400.mb-6').textContent = 'Exclusive benefits unlocked!';
+                            premiumCard.querySelector('p.text-5xl').style.display = 'none'; // Hide price
+                            premiumCard.querySelector('span.absolute').style.display = 'none'; // Hide "Popular" badge
+                            razorpayButton.style.display = 'none'; // Hide the "Go Premium" button
+
+                            // Replace list with new message
+                            premiumCard.querySelector('ul').innerHTML = `
+                                <li class="flex items-center text-green-400">
+                                    <i class="fas fa-check mr-3"></i> You are now a Premium user!
+                                </li>
+                                <li class="flex items-center text-green-400">
+                                    <i class="fas fa-check mr-3"></i> Stay tuned for exclusive updates and opportunities.
+                                </li>
+                            `;
+                            // Add a new paragraph for the message
+                            const premiumMessage = document.createElement('p');
+                            premiumMessage.className = 'mt-4 text-lg font-semibold text-green-400';
+                            premiumMessage.textContent = 'Status: Active Premium User';
+                            premiumCard.appendChild(premiumMessage);
+                        }
+                    },
+                    "modal": {
+                        "ondismiss": function(){
+                            console.log("Payment modal closed.");
+                        }
+                    },
+                    "prefill": {
+                        "name": "Astrovern",
+                        "email": "astrovern.help@gmail.com",
+                        "contact": "9949310330"
+                    },
+                    "theme": {
+                        "color": "#4f46e5"
+                    }
+                };
+                const rzp1 = new Razorpay(options);
+                rzp1.open();
+            });
+        }
+    </script>
+</body>
+</html>
